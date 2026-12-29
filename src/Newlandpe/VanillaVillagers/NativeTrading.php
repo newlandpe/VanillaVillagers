@@ -97,7 +97,17 @@ final class NativeTrading implements Listener{
 			$event->cancel();
 			$success = true;
 			foreach($request->getActions() as $action){
-				if($this->isPaymentAction($action) && !$this->movePayment($player, $key, $action)){
+				if(!$this->isPaymentAction($action)){
+					continue;
+				}
+				$destinationIsPayment = $action instanceof TakeStackRequestAction || $action instanceof PlaceStackRequestAction
+					? $this->paymentIndex($action->getDestination()) !== null
+					: false;
+				// Craft requests consume the already-staged payment and take the virtual result preview.
+				if($recipe !== null && !$destinationIsPayment){
+					continue;
+				}
+				if(!$this->movePayment($player, $key, $action)){
 					$success = false;
 					break;
 				}
