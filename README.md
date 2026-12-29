@@ -1,3 +1,5 @@
+<img src=".github/logo.png" align="right" width="128" alt="VanillaVillagers logo">
+
 # VanillaVillagers
 
 [![Build](https://github.com/newlandpe/VanillaVillagers/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/VanillaVillagers/actions/workflows/build.yml)
