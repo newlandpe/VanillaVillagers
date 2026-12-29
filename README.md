@@ -20,6 +20,8 @@ A PocketMine-MP 5.x plugin that populates newly generated CubiomesGenerator vill
 
 ## Installation
 
+Install VanillaVillagers on your PocketMine-MP server by following these steps:
+
 1. Download `VanillaVillagers.phar` from the [Build workflow artifacts](https://github.com/newlandpe/VanillaVillagers/actions/workflows/build.yml) or the [Releases page](https://github.com/newlandpe/VanillaVillagers/releases).
 2. Place `VanillaVillagers.phar` in the server's `plugins/` directory.
 3. Install CubiomesGenerator and its Java Edition datapack.
