@@ -10,7 +10,7 @@ A PocketMine-MP 5.x plugin that populates newly generated CubiomesGenerator vill
 - **Biome Outfits:** Uses the villager outfit stored in the Java Edition village template for plains, desert, jungle, savanna, snowy, swamp, and taiga villages.
 - **Professions & Workplaces:** Supports all 13 standard professions and nitwits. Untraded adults can take a nearby available profession by finding its workstation.
 - **Beds & Daily Behavior:** Residents can claim nearby beds, seek their bed at night, and look for their workplace during the day.
-- **Trading:** Right-click an employed adult villager to open two profession-specific offers. Trades check payment and inventory capacity before changing items.
+- **Trading:** Right-click an employed adult villager to open Bedrock’s native merchant screen with two profession-specific offers. Recipe requests are checked on the server, which validates payment, inventory capacity, and remaining stock before completing a trade.
 - **Babies & Abandoned Villages:** Preserves baby age and zombie-villager data supplied by village templates.
 
 ## Requirements
