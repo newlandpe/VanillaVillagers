@@ -11,6 +11,7 @@ use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\nbt\tag\ListTag;
 use pocketmine\network\mcpe\protocol\ContainerClosePacket;
 use pocketmine\network\mcpe\protocol\ItemStackRequestPacket;
+use pocketmine\network\mcpe\protocol\PlayerAuthInputPacket;
 use pocketmine\network\mcpe\protocol\ItemStackResponsePacket;
 use pocketmine\network\mcpe\protocol\UpdateTradePacket;
 use pocketmine\network\mcpe\protocol\types\CacheableNbt;
@@ -48,7 +49,12 @@ final class NativeTrading implements Listener{
 			unset($this->traders[$key]);
 			return;
 		}
-		if(!$packet instanceof ItemStackRequestPacket || !isset($this->traders[$key])){
+		$requests = match(true){
+			$packet instanceof ItemStackRequestPacket => $packet->getRequests(),
+			$packet instanceof PlayerAuthInputPacket && $packet->getItemStackRequest() !== null => [$packet->getItemStackRequest()],
+			default => null
+		};
+		if($requests === null || !isset($this->traders[$key])){
 			return;
 		}
 		[$traderPlayer, $resident] = $this->traders[$key];
@@ -56,7 +62,8 @@ final class NativeTrading implements Listener{
 			unset($this->traders[$key]);
 			return;
 		}
-		foreach($packet->getRequests() as $request){
+		$responses = [];
+		foreach($requests as $request){
 			$recipe = null;
 			foreach($request->getActions() as $action){
 				if($action instanceof CraftRecipeStackRequestAction){
@@ -78,9 +85,10 @@ final class NativeTrading implements Listener{
 			}else{
 				$player->sendActionBarMessage("Trade unavailable or missing payment");
 			}
-			$player->getNetworkSession()->sendDataPacket(ItemStackResponsePacket::create([
-				new ItemStackResponse($success ? ItemStackResponse::RESULT_OK : ItemStackResponse::RESULT_ERROR, $request->getRequestId(), $success ? [] : null)
-			]));
+			$responses[] = new ItemStackResponse($success ? ItemStackResponse::RESULT_OK : ItemStackResponse::RESULT_ERROR, $request->getRequestId(), $success ? [] : null);
+		}
+		if($responses !== []){
+			$player->getNetworkSession()->sendDataPacket(ItemStackResponsePacket::create($responses));
 		}
 	}
 
