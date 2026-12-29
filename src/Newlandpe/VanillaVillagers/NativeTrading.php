@@ -166,12 +166,11 @@ final class NativeTrading implements Listener{
 			if($item->isNull() || $item->getCount() < $count){
 				return false;
 			}
-			$current = clone $this->payments[$key][$destinationPayment];
-			if(!$current->isNull() && !$current->equals($item)){
+			$staged = TradePayment::stage($this->payments[$key][$destinationPayment], $item, $count);
+			if($staged === null){
 				return false;
 			}
-			$current->setCount($current->isNull() ? $count : $current->getCount() + $count);
-			$this->payments[$key][$destinationPayment] = $current;
+			$this->payments[$key][$destinationPayment] = $staged;
 			$item->pop($count);
 			$sourceInventory->setItem($inventorySlot, $item);
 			return true;

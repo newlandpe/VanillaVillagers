@@ -7,6 +7,7 @@ use Newlandpe\VanillaVillagers\Profession;
 use Newlandpe\VanillaVillagers\NativeTrading;
 use Newlandpe\VanillaVillagers\Resident;
 use Newlandpe\VanillaVillagers\TradeOffer;
+use Newlandpe\VanillaVillagers\TradePayment;
 use Newlandpe\VanillaVillagers\ZombieResident;
 use pocketmine\entity\EntityFactory;
 use pocketmine\event\Listener;
@@ -82,6 +83,9 @@ final class VillagerProbe extends PluginBase implements Listener, ChunkLoader{
 		}
 		$this->getLogger()->info("slots=$this->slots residents=$count jobs=" . implode(",", $jobs));
 		$this->check($count > 0 && $this->slots === $count, "Missing residents");
+		$emerald = \pocketmine\item\VanillaItems::EMERALD();
+		$staged = TradePayment::stage(\pocketmine\item\VanillaItems::AIR(), $emerald, 1);
+		$this->check($staged !== null && $staged->equalsExact($emerald), "Stage payment into empty merchant slot");
 		foreach(Profession::JOBS as $id => [, $name]){
 			$block = StringToItemParser::getInstance()->parse($name)->getBlock();
 			$this->check(Profession::at($block->getTypeId()) === $id, $name);
