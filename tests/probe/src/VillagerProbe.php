@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Newlandpe\CubiomesGenerator\event\VillageResidentEvent;
 use Newlandpe\VanillaVillagers\Profession;
 use Newlandpe\VanillaVillagers\Resident;
-use Newlandpe\VanillaVillagers\TradeForm;
+use Newlandpe\VanillaVillagers\TradeOffer;
 use Newlandpe\VanillaVillagers\ZombieResident;
 use pocketmine\entity\EntityFactory;
 use pocketmine\event\Listener;
@@ -78,11 +78,11 @@ final class VillagerProbe extends PluginBase implements Listener, ChunkLoader{
 			$block = StringToItemParser::getInstance()->parse($name)->getBlock();
 			$this->check(Profession::at($block->getTypeId()) === $id, $name);
 			foreach([0, 1] as $slot){
-				[$cost, $reward] = TradeForm::offer($id, $slot);
+				[$cost, $reward] = TradeOffer::items($id, $slot);
 				$inventory = new SimpleInventory(1);
-				$this->check(!TradeForm::exchange($inventory, $cost, $reward), "Missing payment");
+				$this->check(!TradeOffer::exchange($inventory, $cost, $reward), "Missing payment");
 				$inventory->setItem(0, $cost);
-				$this->check(TradeForm::exchange($inventory, $cost, $reward) && $inventory->getItem(0)->equalsExact($reward), "Trade $name");
+				$this->check(TradeOffer::exchange($inventory, $cost, $reward) && $inventory->getItem(0)->equalsExact($reward), "Trade $name");
 			}
 		}
 		$this->getLogger()->info("VILLAGER TEST PASSED");

@@ -134,7 +134,7 @@ final class Resident extends Villager{
 			return true;
 		}
 		if($this->canTrade()){
-			$player->sendForm(new TradeForm($this));
+			NativeTrading::openFor($player, $this);
 			return true;
 		}
 		return false;

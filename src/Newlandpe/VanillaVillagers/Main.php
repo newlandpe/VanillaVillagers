@@ -33,6 +33,8 @@ final class Main extends PluginBase{
 	}
 
 	protected function onEnable() : void{
+		NativeTrading::initialize($trading = new NativeTrading());
+		$this->getServer()->getPluginManager()->registerEvents($trading, $this);
 		if(class_exists(VillageResidentEvent::class)){
 			$this->getServer()->getPluginManager()->registerEvents(new PopulationListener(), $this);
 		}else{
