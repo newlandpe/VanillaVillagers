@@ -63,7 +63,7 @@ final class VillagerProbe extends PluginBase implements Listener, ChunkLoader{
 					if($entity->canTrade()){
 						$entity->recordTrade(0);
 						$packet = NativeTrading::createOfferPacket($entity, 123);
-						$offers = $packet->offers->getRoot()->getListTag("Recipes");
+						$offers = $packet->offers->getRoot()->getListTag("Recipes")?->getValue() ?? [];
 						$this->check($packet->windowType === \pocketmine\network\mcpe\protocol\types\inventory\WindowTypes::TRADING
 							&& $packet->traderActorUniqueId === $entity->getId() && count($offers) === 2, "Native trade packet");
 						$this->check($offers[0]->getInt("netId") === 1 && $offers[1]->getInt("netId") === 2
