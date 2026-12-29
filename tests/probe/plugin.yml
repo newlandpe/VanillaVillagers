@@ -1,0 +1,5 @@
+name: VillagerProbe
+main: VillagerProbe
+version: 0.1.0
+api: 5.0.0
+depend: [VanillaVillagers, CubiomesGenerator]
