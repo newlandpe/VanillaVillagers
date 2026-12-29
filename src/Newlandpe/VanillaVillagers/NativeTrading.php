@@ -96,6 +96,10 @@ final class NativeTrading implements Listener{
 	}
 
 	private function sendOffers(Player $player, Resident $resident) : void{
+		$player->getNetworkSession()->sendDataPacket(self::createOfferPacket($resident, $player->getId()));
+	}
+
+	public static function createOfferPacket(Resident $resident, int $playerActorId) : UpdateTradePacket{
 		$recipes = [];
 		foreach([0, 1] as $slot){
 			[$cost, $result] = TradeOffer::items($resident->getProfession(), $slot);
@@ -113,10 +117,10 @@ final class NativeTrading implements Listener{
 				->setFloat("priceMultiplierB", 0.0)
 				->setInt("demand", 0);
 		}
-		$player->getNetworkSession()->sendDataPacket(UpdateTradePacket::create(
-			2, WindowTypes::TRADING, 0, 0, $resident->getId(), $player->getId(),
+		return UpdateTradePacket::create(
+			2, WindowTypes::TRADING, 0, 0, $resident->getId(), $playerActorId,
 			ucfirst(Profession::JOBS[$resident->getProfession()][0]), true, false,
 			new CacheableNbt(CompoundTag::create()->setTag("Recipes", new ListTag($recipes)))
-		));
+		);
 	}
 }
