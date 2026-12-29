@@ -7,7 +7,6 @@ namespace Newlandpe\VanillaVillagers;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerQuitEvent;
 use pocketmine\event\server\DataPacketReceiveEvent;
-use pocketmine\item\VanillaItems;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\nbt\tag\ListTag;
 use pocketmine\network\mcpe\protocol\ContainerClosePacket;
@@ -106,7 +105,6 @@ final class NativeTrading implements Listener{
 			$recipes[] = CompoundTag::create()
 				->setInt("netId", $slot + 1)
 				->setTag("buyA", $cost->nbtSerialize())
-				->setTag("buyB", VanillaItems::AIR()->nbtSerialize())
 				->setTag("sell", $result->nbtSerialize())
 				->setInt("uses", 12 - $resident->stock($slot))
 				->setInt("maxUses", 12)
