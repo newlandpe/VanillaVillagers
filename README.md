@@ -1,6 +1,4 @@
-# <img src=".github/logo.png" align="right" width="128" alt="VanillaVillagers logo">VanillaVillagers
-
-[![Build](https://github.com/newlandpe/VanillaVillagers/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/VanillaVillagers/actions/workflows/build.yml)
+# <img src=".github/logo.png" align="right" width="128" alt="VanillaVillagers logo">VanillaVillagers [![Build](https://github.com/newlandpe/VanillaVillagers/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/VanillaVillagers/actions/workflows/build.yml)
 
 A PocketMine-MP 5.x plugin that populates newly generated CubiomesGenerator villages with Bedrock villagers. Residents use biome-specific outfits, find nearby beds and workplaces, trade profession-specific offers, and include villagers and zombie villagers from village templates.
 
