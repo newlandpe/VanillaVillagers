@@ -4,6 +4,11 @@
 
 A PocketMine-MP 5.x plugin that populates newly generated CubiomesGenerator villages with Bedrock villagers. Residents use biome-specific outfits, find nearby beds and workplaces, trade profession-specific offers, and include villagers and zombie villagers from village templates.
 
+> [!NOTE]
+> **Why This Plugin Exists**
+>
+> `VanillaVillagers` is intended for PocketMine-MP 5.x and forks such as Axolotl-PM that do not implement vanilla villager AI, professions, or trading out of the box. Unlike standalone gameplay workarounds, it is also specifically integrated with `CubiomesGenerator`'s village generation — even if native vanilla villagers are eventually added to the server core, they will not automatically bind to `CubiomesGenerator` village templates, biome outfits, or abandoned-village resident spawns.
+
 ## Features
 
 - **Village Population:** Spawns residents from village template data when CubiomesGenerator populates a new chunk. Existing chunks are not modified.
