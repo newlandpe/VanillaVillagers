@@ -2,7 +2,7 @@ name: VanillaVillagers
 version: 0.1.0
 main: Newlandpe\VanillaVillagers\Main
 api: 5.0.0
-load: STARTUP
 author: ChernegaSergiy
+description: "Bedrock villagers with biome outfits, jobs and trading in newly generated villages."
+load: STARTUP
 softdepend: [CubiomesGenerator]
-description: Bedrock villagers with biome outfits, jobs and trading in newly generated villages.
