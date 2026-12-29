@@ -166,7 +166,7 @@ final class NativeTrading implements Listener{
 			if($item->isNull() || $item->getCount() < $count){
 				return false;
 			}
-			$current = $this->payments[$key][$destinationPayment];
+			$current = clone $this->payments[$key][$destinationPayment];
 			if(!$current->isNull() && !$current->equals($item)){
 				return false;
 			}
@@ -183,7 +183,9 @@ final class NativeTrading implements Listener{
 		}
 		$copy = new SimpleInventory($destinationInventory->getSize());
 		$copy->setContents($destinationInventory->getContents());
-		if($copy->addItem($current->setCount($count)) !== []){
+		$moving = clone $current;
+		$moving->setCount($count);
+		if($copy->addItem($moving) !== []){
 			return false;
 		}
 		$current->pop($count);
