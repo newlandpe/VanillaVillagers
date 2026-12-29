@@ -1,0 +1,7 @@
+/build/
+/*.phar
+/vendor/
+/composer.lock
+/.golem/
+coverage.log
+coverage.xml

@@ -1,0 +1,12 @@
+{
+    "name": "newlandpe/vanilla-villagers",
+    "description": "Vanilla villagers for PocketMine-MP.",
+    "type": "pocketmine-plugin",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "achedon12/golem": "0.7.0"
+    }
+}
