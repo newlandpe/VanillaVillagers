@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\VanillaVillagers;
+namespace Newlandpe\VanillaVillagers\village;
 
+use Newlandpe\VanillaVillagers\entity\Resident;
 use pocketmine\block\Bed;
 use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;

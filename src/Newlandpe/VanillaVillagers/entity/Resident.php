@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\VanillaVillagers;
+namespace Newlandpe\VanillaVillagers\entity;
 
+use Newlandpe\VanillaVillagers\listener\TradeListener;
+use Newlandpe\VanillaVillagers\village\Profession;
+use Newlandpe\VanillaVillagers\village\VillageSites;
 use pocketmine\block\Bed;
 use pocketmine\entity\Location;
 use pocketmine\entity\Villager;
@@ -134,7 +137,7 @@ final class Resident extends Villager{
 			return true;
 		}
 		if($this->canTrade()){
-			NativeTrading::openFor($player, $this);
+			TradeListener::openFor($player, $this);
 			return true;
 		}
 		return false;

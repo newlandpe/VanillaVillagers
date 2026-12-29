@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\VanillaVillagers;
+namespace Newlandpe\VanillaVillagers\village;
 
 use pocketmine\item\StringToItemParser;
 

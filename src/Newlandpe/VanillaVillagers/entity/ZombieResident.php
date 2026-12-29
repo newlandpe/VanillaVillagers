@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\VanillaVillagers;
+namespace Newlandpe\VanillaVillagers\entity;
 
 use pocketmine\entity\Zombie;
 use pocketmine\event\entity\EntityDamageByEntityEvent;

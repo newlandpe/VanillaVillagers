@@ -3,12 +3,11 @@
 declare(strict_types=1);
 
 use Newlandpe\CubiomesGenerator\event\VillageResidentEvent;
-use Newlandpe\VanillaVillagers\Profession;
-use Newlandpe\VanillaVillagers\NativeTrading;
-use Newlandpe\VanillaVillagers\Resident;
-use Newlandpe\VanillaVillagers\TradeOffer;
-use Newlandpe\VanillaVillagers\TradePayment;
-use Newlandpe\VanillaVillagers\ZombieResident;
+use Newlandpe\VanillaVillagers\entity\Resident;
+use Newlandpe\VanillaVillagers\entity\ZombieResident;
+use Newlandpe\VanillaVillagers\trading\TradeOffer;
+use Newlandpe\VanillaVillagers\trading\TradePayment;
+use Newlandpe\VanillaVillagers\village\Profession;
 use pocketmine\entity\EntityFactory;
 use pocketmine\event\Listener;
 use pocketmine\inventory\SimpleInventory;
@@ -63,7 +62,7 @@ final class VillagerProbe extends PluginBase implements Listener, ChunkLoader{
 					$jobs[] = $entity->getProfession();
 					if($entity->canTrade()){
 						$entity->recordTrade(0);
-						$packet = NativeTrading::createOfferPacket($entity, 123);
+						$packet = TradeOffer::createPacket($entity, 123);
 						$offers = $packet->offers->getRoot()->getListTag("Recipes")?->getValue() ?? [];
 						$this->check($packet->windowType === \pocketmine\network\mcpe\protocol\types\inventory\WindowTypes::TRADING
 							&& $packet->traderActorUniqueId === $entity->getId() && count($offers) === 2, "Native trade packet");

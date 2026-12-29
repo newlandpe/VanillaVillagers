@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\VanillaVillagers;
+namespace Newlandpe\VanillaVillagers\entity;
 
 use pocketmine\block\Liquid;
 use pocketmine\math\Vector3;

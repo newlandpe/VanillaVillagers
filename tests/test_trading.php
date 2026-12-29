@@ -19,16 +19,18 @@ spl_autoload_register(static function(string $class) use ($prefix) : void{
 	}
 });
 
-use Newlandpe\VanillaVillagers\NativeTrading;
-use Newlandpe\VanillaVillagers\Profession;
-use Newlandpe\VanillaVillagers\Resident;
-use Newlandpe\VanillaVillagers\TradeOffer;
-use Newlandpe\VanillaVillagers\TradePayment;
+use Newlandpe\VanillaVillagers\entity\Resident;
+use Newlandpe\VanillaVillagers\trading\TradeOffer;
+use Newlandpe\VanillaVillagers\trading\TradePayment;
+use Newlandpe\VanillaVillagers\trading\TradeRequestProcessor;
+use Newlandpe\VanillaVillagers\trading\TradeSession;
+use Newlandpe\VanillaVillagers\village\Profession;
 use pocketmine\inventory\SimpleInventory;
 use pocketmine\item\VanillaItems;
 use pocketmine\network\mcpe\protocol\types\inventory\ContainerUIIds;
 use pocketmine\network\mcpe\protocol\types\inventory\WindowTypes;
 use pocketmine\network\mcpe\protocol\types\inventory\stackresponse\ItemStackResponse;
+use pocketmine\player\Player;
 
 $passed = 0;
 $failed = 0;
@@ -44,9 +46,9 @@ function check(bool $ok, string $label) : void{
 	}
 }
 
-echo "-- NativeTrading::buildResponse\n";
+echo "-- TradeRequestProcessor::buildResponse\n";
 $emerald = VanillaItems::EMERALD()->setCount(4);
-$response = NativeTrading::buildResponse(42, [
+$response = TradeRequestProcessor::buildResponse(42, [
 	ContainerUIIds::INVENTORY => [
 		9 => [VanillaItems::AIR(), 77],
 	],
@@ -74,7 +76,7 @@ check(isset($byContainer[ContainerUIIds::TRADE2_INGREDIENT1][0]), "TRADE2_INGRED
 $paySlot = $byContainer[ContainerUIIds::TRADE2_INGREDIENT1][0];
 check($paySlot->getSlot() === 4 && $paySlot->getCount() === 4 && $paySlot->getItemStackId() === 1000001, "payment slot returns count=4 and stackId=1000001");
 
-echo "-- NativeTrading::createOfferPacket\n";
+echo "-- TradeOffer::createPacket\n";
 $entityRef = new ReflectionClass(\pocketmine\entity\Entity::class);
 $residentRef = new ReflectionClass(Resident::class);
 /** @var Resident $resident */
@@ -84,8 +86,8 @@ $entityRef->getProperty("closed")->setValue($resident, true);
 $residentRef->getProperty("stock")->setValue($resident, [12, 10]);
 (new ReflectionClass(\pocketmine\entity\Villager::class))->getProperty("profession")->setValue($resident, 1);
 
-$pk = NativeTrading::createOfferPacket($resident, 555);
-check($pk->windowId === NativeTrading::WINDOW_ID && $pk->windowId === 101, "windowId is 101 (outside PMMP dynamic range)");
+$pk = TradeOffer::createPacket($resident, 555);
+check($pk->windowId === TradeOffer::WINDOW_ID && $pk->windowId === 101, "windowId is 101 (outside PMMP dynamic range)");
 check($pk->windowType === WindowTypes::TRADING, "windowType is WindowTypes::TRADING");
 check($pk->traderActorUniqueId === 777 && $pk->playerActorUniqueId === 555, "actor IDs match");
 $recipes = $pk->offers->getRoot()->getListTag("Recipes")?->getValue() ?? [];
@@ -104,6 +106,29 @@ check($stagedCombine !== null && $stagedCombine->getCount() === 4, "stage combin
 check(TradePayment::stage($one, VanillaItems::BREAD(), 1) === null, "stage rejects mismatched item");
 check(TradePayment::stage(VanillaItems::EMERALD()->setCount(63), $three, 2) === null, "stage rejects overflow past max stack size");
 check(TradePayment::stage(VanillaItems::AIR(), $one, 2) === null, "stage rejects count greater than incoming stack");
+$overstackedSword = VanillaItems::IRON_SWORD()->setCount(2);
+check(TradePayment::stage(VanillaItems::AIR(), $overstackedSword, 2) === null, "stage into empty slot rejects count past max stack size");
+
+echo "-- TradeSession operations\n";
+/** @var Player $player */
+$playerRef = new ReflectionClass(Player::class);
+$player = $playerRef->newInstanceWithoutConstructor();
+$entityRef->getProperty("closed")->setValue($player, true);
+$playerRef->getProperty("logger")->setValue($player, \GlobalLogger::get());
+$session = new TradeSession($player, $resident);
+$session->setPayment(0, VanillaItems::EMERALD()->setCount(5));
+$id0 = $session->getPaymentStackId(0);
+check($id0 > 1_000_000 && $session->getPayment(0)->getCount() === 5, "setPayment stores item and allocates stackId");
+check($session->hasPayment(VanillaItems::EMERALD(), 5) && !$session->hasPayment(VanillaItems::EMERALD(), 6), "hasPayment checks count");
+$snapshot = $session->snapshot();
+$session->swapPayments(0, 1);
+check($session->getPayment(0)->isNull() && $session->getPaymentStackId(0) === 0, "swapPayments clears source slot");
+check($session->getPayment(1)->getCount() === 5 && $session->getPaymentStackId(1) === $id0, "swapPayments preserves stackId on destination slot");
+check($session->consumePayment(1, 2) && $session->getPayment(1)->getCount() === 3, "consumePayment decrements payment");
+check(!$session->consumePayment(1, 4), "consumePayment rejects insufficient count");
+$session->restore($snapshot);
+check($session->getPayment(0)->getCount() === 5 && $session->getPaymentStackId(0) === $id0 && $session->getPayment(1)->isNull(), "restore reverts payment state and stackIds");
+check($session->consumeMatchingPayment(VanillaItems::EMERALD(), 3) === 0 && $session->getPayment(0)->getCount() === 2, "consumeMatchingPayment consumes from matching slot");
 
 echo "-- TradeOffer::exchange across all professions\n";
 $jobsOk = true;

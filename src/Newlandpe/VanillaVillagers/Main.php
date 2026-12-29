@@ -5,6 +5,11 @@ declare(strict_types=1);
 namespace Newlandpe\VanillaVillagers;
 
 use Newlandpe\CubiomesGenerator\event\VillageResidentEvent;
+use Newlandpe\VanillaVillagers\entity\Resident;
+use Newlandpe\VanillaVillagers\entity\ZombieResident;
+use Newlandpe\VanillaVillagers\listener\PopulationListener;
+use Newlandpe\VanillaVillagers\listener\TradeListener;
+use Newlandpe\VanillaVillagers\village\Workstation;
 use pocketmine\entity\EntityDataHelper;
 use pocketmine\entity\EntityFactory;
 use pocketmine\nbt\tag\CompoundTag;
@@ -33,7 +38,7 @@ final class Main extends PluginBase{
 	}
 
 	protected function onEnable() : void{
-		NativeTrading::initialize($trading = new NativeTrading());
+		TradeListener::initialize($trading = new TradeListener());
 		$this->getServer()->getPluginManager()->registerEvents($trading, $this);
 		if(class_exists(VillageResidentEvent::class)){
 			$this->getServer()->getPluginManager()->registerEvents(new PopulationListener(), $this);

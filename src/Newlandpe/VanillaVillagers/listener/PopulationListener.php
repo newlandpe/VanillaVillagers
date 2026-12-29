@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Newlandpe\VanillaVillagers;
+namespace Newlandpe\VanillaVillagers\listener;
 
 use Newlandpe\CubiomesGenerator\event\VillageResidentEvent;
+use Newlandpe\VanillaVillagers\entity\Resident;
+use Newlandpe\VanillaVillagers\entity\ZombieResident;
+use Newlandpe\VanillaVillagers\village\Profession;
 use pocketmine\entity\Location;
 use pocketmine\event\Listener;
 use pocketmine\math\AxisAlignedBB;
