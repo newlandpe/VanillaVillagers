@@ -45,7 +45,7 @@ final class NativeTrading implements Listener{
 			return;
 		}
 		$key = $player->getUniqueId()->toString();
-		if(($packet = $event->getPacket()) instanceof ContainerClosePacket && $packet->windowType === WindowTypes::TRADING){
+		if(($packet = $event->getPacket()) instanceof ContainerClosePacket && $packet->windowId === 2){
 			unset($this->traders[$key]);
 			return;
 		}
@@ -114,7 +114,7 @@ final class NativeTrading implements Listener{
 				->setInt("demand", 0);
 		}
 		$player->getNetworkSession()->sendDataPacket(UpdateTradePacket::create(
-			WindowTypes::TRADING, WindowTypes::TRADING, 0, 0, $resident->getId(), $player->getId(),
+			2, WindowTypes::TRADING, 0, 0, $resident->getId(), $player->getId(),
 			ucfirst(Profession::JOBS[$resident->getProfession()][0]), true, false,
 			new CacheableNbt(CompoundTag::create()->setTag("Recipes", new ListTag($recipes)))
 		));
